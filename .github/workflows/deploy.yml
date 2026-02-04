@@ -1,0 +1,25 @@
+name: Deploy on master push
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  deploy:
+    name: Deploy to server
+    runs-on: ubuntu-latest
+    environment: development
+    steps:
+    - name: Deploy over SSH
+      uses: appleboy/ssh-action@v0.1.7
+      with:
+        host: ${{ secrets.SSH_HOST }}
+        username: ${{ secrets.SSH_USER }}
+        key: ${{ secrets.SSH_KEY }}
+        script: |
+          cd /home/ubuntu/projects/nextjs
+          git fetch origin
+          git reset --hard origin/master
+          docker compose down
+          docker compose up --build -d
