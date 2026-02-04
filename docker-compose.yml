@@ -12,7 +12,7 @@ services:
       - postgres_data:/var/lib/postgresql/data
 
     ports:
-      - "127.0.0.1:5439:5439"  # 127.0.0.1 => Bind to localhost for security
+      - "127.0.0.1:5439:5432"  # 127.0.0.1 => Bind to localhost for security
  
 volumes:
   postgres_data:
