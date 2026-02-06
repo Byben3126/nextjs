@@ -1,15 +1,17 @@
 import { PrismaClient } from '../app/generated/prisma/client'
+import { PrismaPg } from '@prisma/adapter-pg'
 
 const globalForPrisma = global as unknown as {
-  prisma: PrismaClient | undefined
+    prisma: PrismaClient
 }
 
-// Pour SQLite, on instancie directement. 
-// On utilise "as any" pour contourner la rigidité du typage 
-// du constructeur généré dans votre dossier custom.
-export const prisma =
-  globalForPrisma.prisma ??
-  new PrismaClient({} as any)
+const adapter = new PrismaPg({
+  connectionString: process.env.DATABASE_URL,
+})
+
+const prisma = globalForPrisma.prisma || new PrismaClient({
+  adapter,
+})
 
 if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma
 
