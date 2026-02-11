@@ -39,12 +39,12 @@ const data = {
     // },
     {
       title: "Les conférences",
-      url: "#",
+      url: "/dashboard/conferences",
       icon: IconMicrophone2,
     },
     {
       title: "Mon programme",
-      url: "#",
+      url: "/dashboard/myProgram",
       icon: IconTicket,
     }
   ],

@@ -8,35 +8,17 @@ import { motion } from "framer-motion";
 import { BookOpen, Clock } from "lucide-react";
 import { CircleCheckIcon, UsersRoundIcon, LockKeyholeIcon } from 'lucide-react'
 import ConferenceDrawer from "./ConferenceDrawer";
-
-export type Conference = {
-    title: string;
-    tags: string[];
-    id: string;
-    description: string | null;
-    location: string | null;
-    capacity: number | null;
-    startDate: Date;
-    endDate: Date;
-    authorName: string;
-    authorJob: string | null;
-    coverImage: string | null;
-    authorImage: string | null;
-    createdAt: Date;
-    updatedAt: Date;
-    userId: string;
-    currentSubscribers: number;
-}
+import { Conference } from "@/app/generated/prisma/client";
 
 interface ConferenceCardProps {
   conference: Conference,
   className?: string;
-  maxSuscriber: number;
-  isSubscribed: boolean;
+  isSubscribed?: boolean;
 }
 
 export default function ConferenceCard({
   conference,
+  isSubscribed= false,
   className,
 }: ConferenceCardProps) {
 
@@ -47,7 +29,6 @@ export default function ConferenceCard({
   });
 
   const isFull = conference.capacity ? conference.currentSubscribers >= conference.capacity : false;
-  const isSubscribed = !!conference.isSubscribed;
 
   const getBadgeContent = function() {
     if (isSubscribed) {

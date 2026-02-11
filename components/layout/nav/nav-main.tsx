@@ -1,6 +1,8 @@
 "use client"
 
-import { IconCirclePlusFilled, IconMail, type Icon } from "@tabler/icons-react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { IconCirclePlusFilled, type Icon } from "@tabler/icons-react"
 
 import NewConferenceDrawer from "@/features/conferences/components/NewConferenceDrawer"
 
@@ -21,9 +23,12 @@ export function NavMain({
     icon?: Icon
   }[]
 }) {
+  const pathname = usePathname()
+
   return (
     <SidebarGroup>
       <SidebarGroupContent className="flex flex-col gap-2">
+        {/* BOUTON D'ACTION CRÉATION (Reste inchangé car c'est un Drawer) */}
         <SidebarMenu>
           <SidebarMenuItem className="flex items-center gap-2">
             <NewConferenceDrawer>
@@ -37,15 +42,29 @@ export function NavMain({
             </NewConferenceDrawer>
           </SidebarMenuItem>
         </SidebarMenu>
+
+        {/* LISTE DES ITEMS DE NAVIGATION */}
         <SidebarMenu>
-          {items.map((item) => (
-            <SidebarMenuItem key={item.title}>
-              <SidebarMenuButton tooltip={item.title}>
-                {item.icon && <item.icon />}
-                <span>{item.title}</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          ))}
+          {items.map((item) => {
+            // Vérifie si le chemin actuel correspond à l'URL de l'item
+            // Tu peux utiliser .startsWith(item.url) si tu as des sous-pages
+            const isActive = pathname === item.url 
+
+            return (
+              <SidebarMenuItem key={item.title}>
+                <SidebarMenuButton 
+                  asChild // 4. Important : permet de passer le style au composant enfant (Link)
+                  isActive={isActive} // 5. Applique le style "actif" de Shadcn
+                  tooltip={item.title}
+                >
+                  <Link href={item.url}>
+                    {item.icon && <item.icon />}
+                    <span>{item.title}</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            )
+          })}
         </SidebarMenu>
       </SidebarGroupContent>
     </SidebarGroup>

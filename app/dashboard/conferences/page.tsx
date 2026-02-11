@@ -2,27 +2,39 @@ import prisma from "@/lib/prisma";
 import ConferenceFilters from "@/features/conferences/components/ConferenceFilters"
 import ConferenceCard from "@/features/conferences/components/ConferenceCard"
 
-export default async function ConferencesPage() {
-  // Simulation de données (à remplacer par ton service prisma)
-  // const conferences = [
-  //   {
-  //     id: "1",
-  //     title: "L'avenir de Next.js 16",
-  //     description: "Découvrez les nouvelles fonctionnalités du App Router et du compilateur React.",
-  //     coverImage: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=800",
-  //     startDate: new Date(),
-  //     location: "Amphi A",
-  //     capacity: 50,
-  //     authorName: "Sarah Drasner",
-  //     _count: { participants: 48 }
-  //   }
-  // ];
+interface PageProps {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+}
 
+export default async function ConferencesPage({searchParams}:PageProps) {
+
+  const params = await searchParams;
+  const query = (params.q as string) || ""; // 'q' sera notre paramètre de recherche
+  const tag = (params.tag as string) || undefined;
   const conferences = await prisma.conference.findMany({
+    where: {
+      AND: [
+        // Filtre par titre (si une recherche existe)
+        query ? {
+          title: {
+            contains: query,
+            mode: 'insensitive', // Ignorer majuscules/minuscules
+          }
+        } : {},
+        // Filtre par tag (si un tag est sélectionné)
+        tag ? {
+          tags: {
+            has: tag
+          }
+        } : {}
+      ]
+    },
     orderBy: {
-      startDate: 'desc', // Tri décroissant (plus récent -> plus ancien)
+      startDate: 'desc',
     },
   });
+
+  
 
   return (
     <div className="container mx-auto">
