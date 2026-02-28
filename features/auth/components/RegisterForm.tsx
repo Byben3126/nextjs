@@ -9,6 +9,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { authClient } from "@/lib/auth-client"
 import {
   Field,
   FieldDescription,
@@ -18,7 +19,6 @@ import {
 } from "@/components/ui/field"
 
 import { registerSchema, type RegisterValues } from "../schema"
-import { registerAction } from "../actions"
 
 export function RegisterForm({
   className,
@@ -39,13 +39,19 @@ export function RegisterForm({
 
   async function onSubmit(values: RegisterValues) {
     setError(null)
-    const result = await registerAction(values)
 
-    if (result.success) {
+    const { data, error } = await authClient.signUp.email({
+      email: values.email,
+      password: values.password,
+      name: values.name,
+      callbackURL: "/dashboard", // Redirection après succès
+    });
+
+    if (error) {
+      setError(error.message || "Une erreur est survenue")
+    } else {
       router.push("/dashboard")
       router.refresh()
-    } else {
-      setError(result.error || "Une erreur est survenue")
     }
   }
 

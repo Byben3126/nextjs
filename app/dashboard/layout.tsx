@@ -1,25 +1,13 @@
 import { AppSidebar } from "@/components/layout/app-sidebar"
 import { SiteHeader } from "@/components/layout/site-header"
-import Paywall from "@/components/overlay/paywall"
+
 import {
   SidebarInset,
   SidebarProvider,
 } from "@/components/ui/sidebar"
 
-import { auth } from "@/lib/auth"; // Ton instance Better Auth serveur
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
-
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
-
-  if (!session) {
-    redirect("/auth/login");
-  }
-
 
   return (
     <SidebarProvider

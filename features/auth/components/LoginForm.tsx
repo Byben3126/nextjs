@@ -21,7 +21,6 @@ import { authClient } from "@/lib/auth-client"
 
 // Importation de la logique de feature
 import { loginSchema, type LoginValues } from "../schema"
-import { loginAction } from "../actions"
 
 export function LoginForm({
   className,
